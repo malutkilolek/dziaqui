@@ -59,6 +59,11 @@ nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px 
 nav.tabs .in{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:760px;margin:0 auto;scrollbar-width:none}
 nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 14px var(--body);padding:7px 13px;border-radius:999px;cursor:pointer}
 nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+nav.tabs #tabsMain{flex-wrap:wrap;overflow-x:visible}
+nav.tabs .in.more{flex-wrap:wrap;overflow-x:visible;padding-top:0}
+nav.tabs .in.more[hidden]{display:none}
+nav.tabs button.more-btn{border-style:dashed;color:var(--muted)}
+nav.tabs button.more-btn.has-active{border-style:solid;border-color:var(--accent);color:var(--accent)}
 main{max-width:760px;margin:0 auto;padding:14px 16px}
 .view{display:none}.view.on{display:block}
 .sub-view{display:none}.sub-view.on{display:block}
@@ -136,22 +141,27 @@ a{color:var(--accent)}
   <h1>dziarqui studio</h1>
   <span class="sub" id="todayLabel"></span>
 </header>
-<nav class="tabs" aria-label="Sekcje"><div class="in" role="tablist">
-  <button role="tab" data-v="start" aria-selected="true">Start</button>
-  <button role="tab" data-v="tasks" aria-selected="false">Zadania</button>
-  <button role="tab" data-v="sessions" aria-selected="false">Sesje</button>
-  <button role="tab" data-v="brussels" aria-selected="false">Bruksela</button>
-  <button role="tab" data-v="payments" aria-selected="false">Przychody</button>
-  <button role="tab" data-v="costs" aria-selected="false">Koszty</button>
-  <button role="tab" data-v="vouchers" aria-selected="false">Vouchery</button>
-  <button role="tab" data-v="results" aria-selected="false">Wyniki</button>
-  <button role="tab" data-v="social" aria-selected="false">Social media</button>
-  <button role="tab" data-v="clients" aria-selected="false">Klientki</button>
-  <button role="tab" data-v="info" aria-selected="false">Dla klientek</button>
-  <button role="tab" data-v="waitlist" aria-selected="false">Waitlisty</button>
-  <button role="tab" data-v="archive" aria-selected="false">Archiwum</button>
-  <button role="tab" data-v="settings" aria-selected="false">Eksport i ustawienia</button>
-</div></nav>
+<nav class="tabs" aria-label="Sekcje">
+  <div class="in" role="tablist" id="tabsMain">
+    <button role="tab" data-v="start" aria-selected="true">Start</button>
+    <button role="tab" data-v="tasks" aria-selected="false">Zadania</button>
+    <button role="tab" data-v="sessions" aria-selected="false">Sesje</button>
+    <button role="tab" data-v="clients" aria-selected="false">Klientki</button>
+    <button role="tab" data-v="info" aria-selected="false">Dla klientek</button>
+    <button type="button" class="more-btn" id="moreBtn" aria-expanded="false" aria-controls="tabsMore">Więcej ▾</button>
+  </div>
+  <div class="in more" role="tablist" id="tabsMore" hidden>
+    <button role="tab" data-v="brussels" aria-selected="false">Bruksela</button>
+    <button role="tab" data-v="social" aria-selected="false">Social media</button>
+    <button role="tab" data-v="payments" aria-selected="false">Przychody</button>
+    <button role="tab" data-v="costs" aria-selected="false">Koszty</button>
+    <button role="tab" data-v="vouchers" aria-selected="false">Vouchery</button>
+    <button role="tab" data-v="results" aria-selected="false">Wyniki</button>
+    <button role="tab" data-v="waitlist" aria-selected="false">Waitlisty</button>
+    <button role="tab" data-v="archive" aria-selected="false">Archiwum</button>
+    <button role="tab" data-v="settings" aria-selected="false">Eksport i ustawienia</button>
+  </div>
+</nav>
 
 <div class="auth" id="auth">
   <p class="sub" id="au_wait">Wczytywanie…</p>
@@ -175,27 +185,14 @@ a{color:var(--accent)}
   <div class="banner" id="banner"></div>
 
   <section class="view on" id="v-start">
-    <div class="card tile" id="quarterCard">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="lab" id="qLabel">Kwartał</span><span class="pill" id="qStatus">…</span>
-      </div>
-      <div class="num" id="qIncome">0,00 zł</div>
-      <div class="sub" id="qLimitLine">limit …</div>
-      <div class="bar"><i id="qBar" style="width:0%"></i></div>
-    </div>
-    <div class="grid" style="margin-top:10px">
-      <div class="card tile"><div class="lab">Przychód w roku</div><div class="num" id="yIncome">0,00</div></div>
-      <div class="card tile"><div class="lab">Koszty w roku</div><div class="num" id="yCosts">0,00</div></div>
-      <div class="card tile"><div class="lab">Zostaje</div><div class="num" id="yLeft">0,00</div></div>
-    </div>
-    <h3>Dziś</h3>
+    <h3 style="margin-top:4px">Sesje dziś</h3>
+    <div class="list" id="todaySessions"></div>
+    <h3>Do zrobienia dziś</h3>
     <div class="list" id="socialToday"></div>
-    <div style="margin-top:8px"><button class="btn ghost small" data-go="tasks">Wszystkie zadania →</button></div>
-    <h3>Najbliższe sesje</h3>
+    <div id="attnWrap" style="display:none"><h3>Wymaga uwagi</h3><div class="list" id="todo"></div></div>
+    <h3>Najbliższe 7 dni</h3>
     <div class="list" id="upcoming"></div>
-    <h3>Do zrobienia</h3>
-    <div class="list" id="todo"></div>
-    <p class="note">Zasady, zgody, pielęgnacja i plan Instagrama: <a href="https://claude.ai/artifact/Rn6rEeqquzQZ3mgUUzMn7A">podręcznik dziarqui</a> · <a href="https://claude.ai/artifact/YTrAkKqD3hmLE58Pb7gwwR">plan Instagrama</a></p>
+    <div class="toolbar" style="margin-top:12px"><button class="btn ghost small" data-go="tasks">Wszystkie zadania →</button><button class="btn ghost small" data-go="sessions">Wszystkie sesje →</button></div>
   </section>
 
   <section class="view" id="v-tasks">
@@ -241,6 +238,19 @@ a{color:var(--accent)}
   </section>
 
   <section class="view" id="v-payments">
+    <div class="card tile" id="quarterCard">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="lab" id="qLabel">Kwartał</span><span class="pill" id="qStatus">…</span>
+      </div>
+      <div class="num" id="qIncome">0,00 zł</div>
+      <div class="sub" id="qLimitLine">limit …</div>
+      <div class="bar"><i id="qBar" style="width:0%"></i></div>
+    </div>
+    <div class="grid" style="margin:10px 0 14px">
+      <div class="card tile"><div class="lab">Przychód w roku</div><div class="num" id="yIncome">0,00</div></div>
+      <div class="card tile"><div class="lab">Koszty w roku</div><div class="num" id="yCosts">0,00</div></div>
+      <div class="card tile"><div class="lab">Zostaje</div><div class="num" id="yLeft">0,00</div></div>
+    </div>
     <div class="toolbar">
       <button class="btn" data-add="payment">+ Wpłata</button>
       <select id="payQuarter" aria-label="Kwartał"></select>
@@ -370,6 +380,8 @@ a{color:var(--accent)}
       </div>
       <div class="foot"><button class="btn" id="limSave">Zapisz limit</button></div>
     </div>
+    <h2 style="margin-top:20px">Dokumenty</h2>
+    <p class="note" style="margin-top:0">Zasady, zgody, pielęgnacja: <a href="https://claude.ai/artifact/Rn6rEeqquzQZ3mgUUzMn7A">podręcznik dziarqui</a> · <a href="https://claude.ai/artifact/YTrAkKqD3hmLE58Pb7gwwR">plan Instagrama</a> · <a href="https://claude.ai/artifact/UTCnAFyMLvPsdwoaNiuov2">strategia treści – Kraków</a></p>
   </section>
 </main>
 
@@ -403,9 +415,19 @@ function banner(t){var b=document.getElementById("banner");if(t){b.textContent=t
 document.getElementById("todayLabel").textContent=new Date().toLocaleDateString("pl-PL",{weekday:"long",day:"numeric",month:"long"});
 
 /* ---------- tabs ---------- */
-var tabs=document.querySelectorAll("nav.tabs button");
-function show(v){tabs.forEach(function(b){b.setAttribute("aria-selected",b.dataset.v===v?"true":"false");});document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("on",s.id==="v-"+v);});if(location.hash!=="#"+v&&v!=="start")history.replaceState(null,"","#"+v);}
+var tabs=document.querySelectorAll("nav.tabs button[data-v]");
+var moreRow=document.getElementById("tabsMore"),moreBtn=document.getElementById("moreBtn");
+function setMore(open){moreRow.hidden=!open;moreBtn.setAttribute("aria-expanded",open?"true":"false");moreBtn.textContent=open?"Mniej ▴":"Więcej ▾";}
+moreBtn.addEventListener("click",function(){setMore(moreRow.hidden);});
+function show(v){
+  tabs.forEach(function(b){b.setAttribute("aria-selected",b.dataset.v===v?"true":"false");});
+  document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("on",s.id==="v-"+v);});
+  var inMore=!!moreRow.querySelector('[data-v="'+v+'"]');moreBtn.classList.toggle("has-active",inMore);setMore(inMore);
+  if(v==="start"){if(location.hash)history.replaceState(null,"",location.pathname+location.search);}
+  else if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);
+}
 tabs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.v);});});
+window.addEventListener("hashchange",function(){var v=location.hash.replace("#","");if(v&&document.getElementById("v-"+v))show(v);});
 var h=location.hash.replace("#","");if(h&&document.getElementById("v-"+h))show(h);
 
 /* ---------- labels ---------- */
@@ -418,6 +440,7 @@ function opts(map,sel){return Object.keys(map).map(function(k){return '<option v
 /* ---------- render ---------- */
 /* ---------- bruksela ---------- */
 var BXL={days:["2026-12-02","2026-12-03"],open:600,close:1200,share:0.3,dur:150,prep:30};
+(function(){var last=BXL.days.slice(-1)[0];if(todayStr()<=last){var b=moreRow.querySelector('[data-v="brussels"]');if(b)moreBtn.parentNode.insertBefore(b,moreBtn);}show((location.hash.replace("#","")&&document.getElementById("v-"+location.hash.replace("#","")))?location.hash.replace("#",""):"start");})();
 function bxlMin(t){var p=String(t||"").split(":");return p.length<2||p[0]===""?null:(+p[0])*60+(+p[1]||0);}
 function bxlHM(m){return pad(Math.floor(m/60))+":"+pad(m%60);}
 function bxlLen(m){var h=Math.floor(m/60),r=m%60;return (h?h+" h":"")+(h&&r?" ":"")+(r?r+" min":"");}
@@ -462,7 +485,7 @@ function renderBrussels(){
 }
 document.addEventListener("click",function(e){var b=e.target.closest("[data-bxl-add]");if(!b)return;sessionForm(null,{date:b.dataset.bxlAdd,time:b.dataset.time||"",place:"Bruksela",status:"planned",deposit:50});});
 
-function render(){renderBrussels();renderTasks();renderInfo();renderResults();renderClients();renderSocial();renderStart();renderSessions();renderPayments();renderCosts();renderVouchers();renderWait();renderArchive();renderSettings();}
+function render(){renderBrussels();renderTasks();renderInfo();renderResults();renderClients();renderSocial();renderStart();renderMoney();renderSessions();renderPayments();renderCosts();renderVouchers();renderWait();renderArchive();renderSettings();}
 
 function quarterOptions(selId){
   var keys={};var cur=qKey(todayStr());keys[cur]=1;
@@ -472,7 +495,7 @@ function quarterOptions(selId){
   el.innerHTML='<option value="all">Wszystkie</option>'+list.map(function(k){return '<option value="'+k+'"'+(k===prev?" selected":"")+">"+k+"</option>";}).join("");
 }
 
-function renderStart(){
+function renderMoney(){
   var t=todayStr(),qk=qKey(t),y=t.slice(0,4);
   var qS=sums(S.payments.filter(function(p){return qKey(p.date)===qk;})),qInc=qS.z;
   var lim=limitFor(y);
@@ -490,14 +513,23 @@ function renderStart(){
   document.getElementById("yIncome").textContent=sumTxt(yi);
   document.getElementById("yCosts").textContent=sumTxt(yc);
   document.getElementById("yLeft").textContent=sumTxt({z:yi.z-yc.z,e:yi.e-yc.e});
-  var up=S.sessions.filter(function(s){return s.status==="planned"&&(s.date||"")>=t;}).sort(sortSess).slice(0,5);
-  document.getElementById("upcoming").innerHTML=up.length?up.map(sessRow).join(""):'<div class="empty">Brak zaplanowanych sesji. Dodaj pierwszą przyciskiem +.</div>';
+}
+function renderStart(){
+  var t=todayStr(),wk=addDays(t,7);
+  var today=S.sessions.filter(function(s){return s.date===t&&s.status!=="moved"&&s.status!=="ignored";}).sort(sortSess);
+  var next=S.sessions.filter(function(s){return s.status==="planned"&&(s.date||"")>t;}).sort(sortSess)[0];
+  document.getElementById("todaySessions").innerHTML=today.length?today.map(sessRow).join(""):'<div class="empty">Dziś bez sesji.'+(next?" Najbliższa: "+esc(dLabel(next.date))+(next.time?", "+esc(next.time):"")+" · "+esc(next.client||"bez imienia")+" · "+esc(next.place||"Kraków")+".":"")+"</div>";
+  var up=S.sessions.filter(function(s){return s.status==="planned"&&(s.date||"")>t&&(s.date||"")<=wk;}).sort(sortSess);
+  document.getElementById("upcoming").innerHTML=up.length?up.map(sessRow).join(""):'<div class="empty">Brak sesji w najbliższym tygodniu.</div>';
   var todo=[];
+  var lim=limitFor(t.slice(0,4));
+  if(lim){var qz=sums(S.payments.filter(function(p){return qKey(p.date)===qKey(t);})).z;if(qz/lim>.8)todo.push({t:qz>lim?"Przychód kwartału ponad limit":"Przychód kwartału blisko limitu",m:money(qz)+" z "+money(lim)+" · szczegóły w Przychodach",go:"payments"});}
   S.sessions.filter(function(s){return s.status==="planned"&&(s.date||"")<t;}).forEach(function(s){todo.push({t:"Rozlicz sesję: "+(s.client||"bez imienia"),m:dLabel(s.date)+" minęła – oznacz jako odbytą",id:s.id,k:"session"});});
   S.sessions.filter(function(s){return s.status==="planned"&&!s.tentative&&+s.deposit>0&&!s.depositPaid;}).forEach(function(s){todo.push({t:"Zadatek do odebrania: "+(s.client||""),m:amt(s.deposit,curOf(s))+" · sesja "+dLabel(s.date),id:s.id,k:"session"});});
   S.sessions.filter(function(s){return s.status==="done"&&!s.consent&&!s.legacy;}).forEach(function(s){todo.push({t:"Brak podpisanej zgody: "+(s.client||""),m:dLabel(s.date),id:s.id,k:"session"});});
   S.vouchers.filter(function(v){return !v.usedOn&&v.date&&addMonths(v.date,12)<addDays(t,31)&&addMonths(v.date,12)>=t;}).forEach(function(v){todo.push({t:"Voucher wygasa: "+(v.buyer||""),m:"ważny do "+dLabel(addMonths(v.date,12)),id:v.id,k:"voucher"});});
-  document.getElementById("todo").innerHTML=todo.length?todo.map(function(x){return '<button class="row" data-open="'+x.k+'" data-id="'+esc(x.id)+'"><span class="t">'+esc(x.t)+'</span><span></span><span class="m">'+esc(x.m)+"</span></button>";}).join(""):'<div class="empty">Nic do zrobienia.</div>';
+  document.getElementById("todo").innerHTML=todo.map(function(x){return '<button class="row" '+(x.go?'data-go="'+x.go+'"':'data-open="'+x.k+'" data-id="'+esc(x.id)+'"')+'><span class="t">'+esc(x.t)+'</span><span></span><span class="m">'+esc(x.m)+"</span></button>";}).join("");
+  document.getElementById("attnWrap").style.display=todo.length?"":"none";
 }
 function addMonths(ds,n){var d=new Date(ds+"T12:00:00");d.setMonth(d.getMonth()+n);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
 function addDays(ds,n){var d=new Date(ds+"T12:00:00");d.setDate(d.getDate()+n);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
