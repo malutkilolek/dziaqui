@@ -1131,7 +1131,7 @@ function writeErr(e){
   else toast("Nie zapisano, spróbuj jeszcze raz");
   throw e;
 }
-function clean(d){var o={};Object.keys(d).forEach(function(k){if(d[k]!==undefined&&d[k]!=="")o[k]=d[k];});o.updated=new Date().toISOString();return o;}
+function clean(d){var o={};Object.keys(d).forEach(function(k){if(k.charAt(0)!=="_"&&d[k]!==undefined&&d[k]!=="")o[k]=d[k];});o.updated=new Date().toISOString();return o;}
 function save(col,id,data,merge){
   if(!db){toast("Brak połączenia z danymi");return Promise.reject();}
   if(id&&merge)return db.collection(col).doc(id).update(clean(data)).catch(writeErr);
