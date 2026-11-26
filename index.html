@@ -14,25 +14,22 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="preload" href="fonts/shantell-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/karla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* dziarqui studio
-   voice: osobisty, miękki, ręcznie rysowany – jak karta wizyty w pracowni
-   tokens: blush paper, plum ink, one pink for actions; Shantell Sans for titles, Karla for data
+   voice: spokojny, czytelny – jak karta wizyty w pracowni
+   tokens: blush paper, plum ink, one pink for actions; Bricolage Grotesque for titles and text
    layout: phone = tytuł u góry + pasek zakładek na dole; Mac = boczna lista zakładek
    one bold thing: sesje jako bilety wizyty (godzina na odcinku, perforacja) */
-@font-face{font-family:"Shantell Sans";font-style:normal;font-display:swap;font-weight:300 800;src:url(fonts/shantell-sans-latin-ext-wght-normal.woff2) format("woff2-variations"),url(fonts/shantell-sans-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Shantell Sans";font-style:normal;font-display:swap;font-weight:300 800;src:url(fonts/shantell-sans-latin-wght-normal.woff2) format("woff2-variations"),url(fonts/shantell-sans-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Karla";font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/karla-latin-ext-wght-normal.woff2) format("woff2-variations"),url(fonts/karla-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Karla";font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/karla-latin-wght-normal.woff2) format("woff2-variations"),url(fonts/karla-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;font-stretch:75% 100%;src:url(fonts/bricolage-grotesque-latin-ext-standard-normal.woff2) format("woff2-variations"),url(fonts/bricolage-grotesque-latin-ext-standard-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;font-stretch:75% 100%;src:url(fonts/bricolage-grotesque-latin-standard-normal.woff2) format("woff2-variations"),url(fonts/bricolage-grotesque-latin-standard-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{
   --bg:#F9F0F4;--surface:#FFFFFF;--surface-2:#FCF5F8;--ink:#2B1724;--muted:#856979;--line:#EBD8E2;
   --accent:#D23F88;--accent-ink:#FFFFFF;--accent-soft:#FBE0EE;
   --ok:#2E7D55;--ok-soft:#DDF1E5;--warn:#9C610E;--warn-soft:#FBEBCF;--bad:#B4372D;--bad-soft:#F8DDD9;
-  --display:"Shantell Sans","Karla",system-ui,sans-serif;
-  --body:"Karla",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
   --bar:62px;--safe-b:env(safe-area-inset-bottom,0px);--side:236px;
   --shadow:0 12px 32px -14px rgba(120,30,80,.45);--shade:rgba(90,30,65,.2);
   color-scheme:light;
@@ -61,18 +58,18 @@ button{font-family:inherit}
 
 /* ---------- app bar ---------- */
 .appbar{max-width:760px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 6px;display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;flex-wrap:wrap}
-.appbar h1{font:600 31px/1.05 var(--display);margin:0;color:var(--ink);letter-spacing:-.01em}
+.appbar h1{font:700 31px/1.05 var(--display);margin:0;color:var(--ink);letter-spacing:-.025em}
 .appbar .sub{font-size:14px}
 main{max-width:760px;margin:0 auto;padding:10px 16px 0}
 .view{display:none}.view.on{display:block}
 .sub-view{display:none}.sub-view.on{display:block}
 
-h2{font:600 22px/1.15 var(--display);margin:26px 0 10px;color:var(--ink)}
-h3{font:600 18.5px/1.2 var(--display);margin:24px 0 10px;color:var(--ink)}
+h2{font:650 22px/1.15 var(--display);letter-spacing:-.015em;margin:26px 0 10px;color:var(--ink)}
+h3{font:650 18.5px/1.2 var(--display);letter-spacing:-.01em;margin:24px 0 10px;color:var(--ink)}
 .view>h2:first-child,.view>h3:first-child,.view>div:first-child>h3:first-child,.sub-view>h3:first-child{margin-top:6px}
 .sub{color:var(--muted);font-size:13.5px}
 .note{font-size:13.5px;color:var(--muted);margin:12px 0 0;line-height:1.5;max-width:68ch}
-.dayh{font:600 15.5px/1.2 var(--display);margin:18px 0 8px;color:var(--ink)}
+.dayh{font:650 15.5px/1.2 var(--display);margin:18px 0 8px;color:var(--ink)}
 .dayh .sub{font-family:var(--body);font-weight:500;font-size:13px}
 
 /* ---------- navigation: phone = bottom bar ---------- */
@@ -84,6 +81,8 @@ nav.tabs .brand{display:none}
 #tabsMain button[aria-selected="true"],#moreBtn.has-active,#moreBtn[aria-expanded="true"]{color:var(--accent)}
 #tabsMain button[aria-selected="true"] .icw,#moreBtn.has-active .icw,#moreBtn[aria-expanded="true"] .icw{background:var(--accent-soft)}
 #tabsMore{position:fixed;left:10px;right:10px;bottom:calc(var(--bar) + var(--safe-b) + 10px);z-index:31;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);max-width:560px;margin:0 auto}
+.form [hidden]{display:none!important}
+#sheet:focus,.sheet:focus{outline:none}
 #tabsMore[hidden]{display:none}
 #tabsMore button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 4px 12px;border:0;border-radius:16px;background:var(--surface-2);font:700 13px/1.15 var(--body);color:var(--ink);cursor:pointer;text-align:center}
 #tabsMore button .ic{color:var(--accent)}
@@ -141,6 +140,10 @@ nav.tabs .brand{display:none}
 
 /* ---------- toolbars and fields ---------- */
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.gact{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+.wnew{margin:24px 0 0}
+.merge summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:14px;padding:6px 0}
+.mergebox{display:grid;gap:10px;margin-top:8px}
 .toolbar select{width:auto;flex:1 1 170px}
 .toolbar input[type="search"]{flex:2 1 200px;width:auto}
 .toolbar .sub{flex-basis:100%}
@@ -158,7 +161,7 @@ label.chk{flex-direction:row;align-items:center;gap:10px;color:var(--ink);font-s
 label.chk.inline{white-space:nowrap}
 .form{display:grid;gap:12px;grid-template-columns:1fr 1fr}
 .form .full{grid-column:1/-1}
-@media (max-width:420px){.form{grid-template-columns:1fr}}
+@media (max-width:420px){.form{grid-template-columns:1fr 1fr;align-items:end}.form>*{grid-column:1/-1}.form>.half{grid-column:auto}}
 
 /* ---------- cards, tiles, money ---------- */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:15px 16px}
@@ -175,7 +178,7 @@ label.chk.inline{white-space:nowrap}
 .sumrow b{font-variant-numeric:tabular-nums;font-size:16px;text-align:right}
 .sumrow.total b{font:650 20px var(--display)}
 .trip{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;margin:2px 0 6px;border-radius:18px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--ink);font:inherit;cursor:pointer}
-.trip .t{display:block;font:600 19px/1.2 var(--display)}
+.trip .t{display:block;font:650 19px/1.2 var(--display);letter-spacing:-.015em}
 .trip .m{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
 .trip .ic{color:var(--accent)}
 
@@ -342,6 +345,7 @@ th{white-space:nowrap}
   <section class="view" id="v-sessions">
     <div class="toolbar">
       
+      <input id="sessSearch" type="search" placeholder="Szukaj: klientka, wzór" aria-label="Szukaj sesji">
       <select id="sessFilter" aria-label="Filtr sesji"><option value="upcoming">Nadchodzące</option><option value="past">Minione</option><option value="all">Wszystkie</option></select>
     </div>
     <div class="list" id="sessionList"></div>
@@ -536,7 +540,7 @@ document.getElementById("todayLabel").textContent=new Date().toLocaleDateString(
 /* ---------- tabs ---------- */
 var TITLES={start:"Dziś",tasks:"Zadania",sessions:"Sesje",clients:"Klientki",info:"Teksty dla klientek",brussels:"Bruksela 2–3.12",social:"Social media",payments:"Przychody",costs:"Koszty",vouchers:"Vouchery",results:"Wyniki",waitlist:"Waitlisty",archive:"Archiwum",settings:"Ustawienia"};
 var SUBS={vouchers:"ważne 12 miesięcy, tylko w Krakowie"};
-var FAB={start:["choose","Dodaj"],tasks:["task","Zadanie"],sessions:["session","Sesja"],clients:["client","Osoba"],brussels:["bxl","Termin"],payments:["payment","Wpłata"],costs:["cost","Koszt"],vouchers:["voucher","Voucher"],waitlist:["wait","Osoba"]};
+var FAB={start:["choose","Dodaj"],tasks:["task","Zadanie"],sessions:["session","Sesja"],clients:["client","Klientka"],brussels:["bxl","Termin"],payments:["payment","Wpłata"],costs:["cost","Koszt"],vouchers:["voucher","Voucher"],waitlist:["wait","Osoba"]};
 var FAB_SOCIAL={posts:["post","Post"],stories:["story","Relacje"],igstats:["igstat","Odczyt"]};
 var curView="start";
 var tabs=document.querySelectorAll("nav.tabs button[data-v]");
@@ -692,11 +696,13 @@ function sessRow(s){
   return '<button class="row sess" data-open="session" data-id="'+esc(s.id)+'"><span class="stub"><b>'+esc(s.time||"–")+'</b><span>'+esc(dShort(s.date))+'</span></span><span class="sbody"><span class="t">'+esc(w.n)+(w.h?' <span class="sub">'+esc(w.h)+'</span>':"")+'</span>'+(s.design?'<span class="m">'+esc(s.design)+'</span>':"")+'<span class="chips">'+chips.join("")+'</span>'+(canFinish?'<span class="acts"><span class="btn small" data-finish="'+esc(s.id)+'" role="button" tabindex="0">Zakończ i rozlicz</span></span>':"")+'</span><span class="r">'+(s.price?esc(amt(s.price,sc)):"")+'</span></button>';
 }
 function renderSessions(){
-  var f=document.getElementById("sessFilter").value,t=todayStr();
+  var f=document.getElementById("sessFilter").value,t=todayStr(),q=(document.getElementById("sessSearch").value||"").trim().toLowerCase();
   var l=S.sessions.slice().sort(sortSess);
-  if(f==="upcoming")l=l.filter(function(s){return (s.date||"")>=t||s.status==="planned";});
-  if(f==="past"){l=l.filter(function(s){return (s.date||"")<t&&s.status!=="planned";}).reverse();}
-  document.getElementById("sessionList").innerHTML=l.length?l.map(sessRow).join(""):'<div class="empty">Brak sesji w tym widoku.</div>';
+  if(q){l=l.filter(function(s){return ((s.client||"")+" "+(s.design||"")+" "+(s.note||"")+" "+(s.place||"")).toLowerCase().indexOf(q)>=0;}).reverse();}
+  else if(f==="upcoming")l=l.filter(function(s){return (s.date||"")>=t||s.status==="planned";});
+  else if(f==="past"){l=l.filter(function(s){return (s.date||"")<t&&s.status!=="planned";}).reverse();}
+  document.getElementById("sessFilter").disabled=!!q;
+  document.getElementById("sessionList").innerHTML=l.length?l.map(sessRow).join(""):'<div class="empty">'+(q?"Brak sesji pasujących do „"+esc(q)+"”.":"Brak sesji w tym widoku.")+"</div>";
 }
 function renderPayments(){
   quarterOptions("payQuarter");var q=document.getElementById("payQuarter").value;
@@ -725,11 +731,11 @@ function renderVouchers(){
 }
 function renderWait(){
   var g={};S.waitlist.forEach(function(w){var c=w.city||"inne";(g[c]=g[c]||[]).push(w);});
-  var cities=Object.keys(g).sort();
-  document.getElementById("waitGroups").innerHTML=cities.length?cities.map(function(c){
+  var cities=Object.keys(g).sort(cityCmp);
+  document.getElementById("waitGroups").innerHTML=(cities.length?cities.map(function(c){
     var people=g[c].filter(function(w){return w.handle;});
-    return '<h3>'+esc(c)+' · '+people.length+'</h3><div class="list">'+g[c].map(function(w){return '<button class="row" data-open="wait" data-id="'+esc(w.id)+'"><span class="t">'+esc(w.handle||"(lista bez nazwisk)")+'</span><span></span><span class="m">'+esc(w.note||"")+"</span><span></span></button>";}).join("")+(people.length?'<div><button class="btn ghost small" data-copy="'+esc(c)+'">Kopiuj listę '+esc(c)+"</button></div>":"")+"</div>";
-  }).join(""):'<div class="empty">Brak waitlist.</div>';
+    return '<h3>'+esc(c)+' · '+people.length+'</h3><div class="list">'+g[c].map(function(w){return '<button class="row" data-open="wait" data-id="'+esc(w.id)+'"><span class="t">'+esc(w.handle||"(lista bez nazwisk)")+'</span><span></span><span class="m">'+esc(w.note||"")+"</span><span></span></button>";}).join("")+'</div><div class="gact"><button class="btn ghost small" type="button" data-wadd="'+esc(c)+'">+ Dodaj osobę</button>'+(people.length?'<button class="btn ghost small" type="button" data-copy="'+esc(c)+'">Kopiuj listę</button>':"")+"</div>";
+  }).join(""):'<div class="empty">Brak waitlist.</div>')+'<div class="wnew"><button class="btn ghost" type="button" data-wnew="1">+ Nowe miasto</button></div>';
 }
 function renderArchive(){
   var l=S.history.slice().sort(function(a,b){return (a.key||"").localeCompare(b.key||"");});
@@ -751,7 +757,7 @@ var bg=document.getElementById("sheetBg"),sheet=document.getElementById("sheet")
 function closeSheet(){bg.classList.remove("on");sheet.innerHTML="";}
 bg.addEventListener("click",function(e){if(e.target===bg)closeSheet();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&bg.classList.contains("on"))closeSheet();});
-function openSheet(html){sheet.innerHTML=html;bg.classList.add("on");var f=sheet.querySelector("input,select,textarea,button");if(f)f.focus();}
+function openSheet(html){sheet.innerHTML=html;bg.classList.add("on");sheet.setAttribute("tabindex","-1");var fine=window.matchMedia&&matchMedia("(hover: hover) and (pointer: fine)").matches;var f=fine&&!sheet.querySelector("#fDel")?sheet.querySelector('input:not([type="checkbox"]):not([type="date"]):not([type="time"]),textarea'):null;try{(f||sheet).focus({preventScroll:true});}catch(e){(f||sheet).focus();}}
 function val(id){var el=document.getElementById(id);if(!el)return null;if(el.type==="checkbox")return el.checked;return el.value.trim();}
 function num(id){var v=val(id);if(v===""||v==null)return null;v=parseFloat(String(v).replace(",","."));return isNaN(v)?null:v;}
 function find(col,id){return S[col].filter(function(x){return x.id===id;})[0];}
@@ -774,14 +780,14 @@ function chooser(){
 function sessionForm(id,prefill){
   var s=id?find("sessions",id):(prefill||{date:todayStr(),place:"Kraków",status:"planned"});if(!s)return;
   openSheet('<h2 id="sheetTitle">'+(id?"Sesja":"Nowa sesja")+'</h2><form id="f" class="form">'+
-    '<label>Data<input id="s_date" type="date" required value="'+esc(s.date)+'"></label>'+
-    '<label>Godzina<input id="s_time" type="time" value="'+esc(s.time)+'"></label>'+
+    '<label class="half">Data<input id="s_date" type="date" required value="'+esc(s.date)+'"></label>'+
+    '<label class="half">Godzina<input id="s_time" type="time" value="'+esc(s.time)+'"></label>'+
     '<label class="full">Klientka / klient (Instagram)<input id="s_client" value="'+esc(s.client)+'" placeholder="@handle"></label>'+
     '<label class="full">Projekt<input id="s_design" value="'+esc(s.design)+'" placeholder="np. gwiazdki na łopatce, flash nr 104"></label>'+
-    '<label>Miejsce<input id="s_place" value="'+esc(s.place||"Kraków")+'"></label>'+
-    '<label>Waluta<select id="s_currency"><option'+(!isEur(s)?" selected":"")+'>PLN</option><option'+(isEur(s)?" selected":"")+'>EUR</option></select></label>'+
-    '<label>Cena<input id="s_price" type="number" step="0.01" inputmode="decimal" value="'+esc(s.price)+'"></label>'+
-    '<label>Zadatek<input id="s_deposit" type="number" step="0.01" inputmode="decimal" value="'+esc(s.deposit)+'" placeholder="50"></label>'+
+    '<label class="half">Miejsce<input id="s_place" value="'+esc(s.place||"Kraków")+'"></label>'+
+    '<label class="half">Waluta<select id="s_currency"><option'+(!isEur(s)?" selected":"")+'>PLN</option><option'+(isEur(s)?" selected":"")+'>EUR</option></select></label>'+
+    '<label class="half">Cena<input id="s_price" type="number" step="0.01" inputmode="decimal" value="'+esc(s.price)+'"></label>'+
+    '<label class="half">Zadatek<input id="s_deposit" type="number" step="0.01" inputmode="decimal" value="'+esc(s.deposit)+'" placeholder="50"></label>'+
     '<label>Status<select id="s_status">'+opts(SESS_STATUS,s.status||"planned")+'</select></label>'+
     '<label class="chk full"><input id="s_tentative" type="checkbox"'+(s.tentative?" checked":"")+'> niepotwierdzona (do ustalenia)</label>'+
     '<label class="chk full"><input id="s_depositPaid" type="checkbox"'+(s.depositPaid?" checked":"")+'> zadatek wpłacony</label>'+
@@ -809,13 +815,13 @@ function finishSession(id){
 function paymentForm(id,prefill,sessionId){
   var p=id?find("payments",id):(prefill||{date:todayStr(),type:"tattoo",currency:"PLN",method:"blik",city:"Kraków"});if(!p)return;
   openSheet('<h2 id="sheetTitle">'+(id?"Wpłata":sessionId?"Rozlicz sesję":"Nowa wpłata")+'</h2><form id="f" class="form">'+
-    '<label>Data wpłaty<input id="p_date" type="date" required value="'+esc(p.date)+'"></label>'+
-    '<label>Rodzaj<select id="p_type">'+opts(PAY_TYPES,p.type)+'</select></label>'+
+    '<label class="half">Data wpłaty<input id="p_date" type="date" required value="'+esc(p.date)+'"></label>'+
+    '<label class="half">Rodzaj<select id="p_type">'+opts(PAY_TYPES,p.type)+'</select></label>'+
     '<label class="full">Od kogo<input id="p_client" value="'+esc(p.client)+'" placeholder="@handle"></label>'+
-    '<label>Kwota<input id="p_amount" type="number" step="0.01" inputmode="decimal" required value="'+esc(p.amount)+'"></label>'+
-    '<label>Waluta<select id="p_currency"><option'+(p.currency!=="EUR"?" selected":"")+'>PLN</option><option'+(p.currency==="EUR"?" selected":"")+'>EUR</option></select></label>'+
-    '<label>Metoda<select id="p_method">'+opts(METHODS,p.method)+'</select></label>'+
-    '<label>Miasto<input id="p_city" value="'+esc(p.city||"Kraków")+'"></label>'+
+    '<label class="half">Kwota<input id="p_amount" type="number" step="0.01" inputmode="decimal" required value="'+esc(p.amount)+'"></label>'+
+    '<label class="half">Waluta<select id="p_currency"><option'+(p.currency!=="EUR"?" selected":"")+'>PLN</option><option'+(p.currency==="EUR"?" selected":"")+'>EUR</option></select></label>'+
+    '<label class="half">Metoda<select id="p_method">'+opts(METHODS,p.method)+'</select></label>'+
+    '<label class="half">Miasto<input id="p_city" value="'+esc(p.city||"Kraków")+'"></label>'+
     '<label class="full">Notatka<input id="p_note" value="'+esc(p.note)+'" placeholder="np. barter: tatuaż na mnie"></label>'+
     '<div class="full">'+foot(!!id)+'</div></form>');
   wire(document.getElementById("f"),function(){
@@ -827,11 +833,11 @@ function paymentForm(id,prefill,sessionId){
 function costForm(id){
   var c=id?find("costs",id):{date:todayStr(),category:"supplies"};if(!c)return;
   openSheet('<h2 id="sheetTitle">'+(id?"Koszt":"Nowy koszt")+'</h2><form id="f" class="form">'+
-    '<label>Data<input id="c_date" type="date" required value="'+esc(c.date)+'"></label>'+
-    '<label>Kategoria<select id="c_category">'+opts(COST_CATS,c.category)+'</select></label>'+
+    '<label class="half">Data<input id="c_date" type="date" required value="'+esc(c.date)+'"></label>'+
+    '<label class="half">Kategoria<select id="c_category">'+opts(COST_CATS,c.category)+'</select></label>'+
     '<label class="full">Co<input id="c_item" required value="'+esc(c.item)+'" placeholder="np. kartridże 3RL, 20 szt."></label>'+
-    '<label>Kwota<input id="c_amount" type="number" step="0.01" inputmode="decimal" required value="'+esc(c.amount)+'"></label>'+
-    '<label>Waluta<select id="c_currency"><option'+(c.currency!=="EUR"?" selected":"")+'>PLN</option><option'+(c.currency==="EUR"?" selected":"")+'>EUR</option></select></label>'+
+    '<label class="half">Kwota<input id="c_amount" type="number" step="0.01" inputmode="decimal" required value="'+esc(c.amount)+'"></label>'+
+    '<label class="half">Waluta<select id="c_currency"><option'+(c.currency!=="EUR"?" selected":"")+'>PLN</option><option'+(c.currency==="EUR"?" selected":"")+'>EUR</option></select></label>'+
     '<label class="chk" style="align-self:end"><input id="c_receipt" type="checkbox"'+(c.receipt?" checked":"")+'> zdjęcie paragonu w albumie</label>'+
     '<label class="full">Notatka<input id="c_note" value="'+esc(c.note)+'"></label>'+
     '<div class="full">'+foot(!!id)+'</div></form>');
@@ -844,11 +850,11 @@ function nextVoucherNo(){var y=todayStr().slice(0,4);var n=S.vouchers.filter(fun
 function voucherForm(id){
   var v=id?find("vouchers",id):{date:todayStr(),paidBy:"blik",number:nextVoucherNo()};if(!v)return;
   openSheet('<h2 id="sheetTitle">'+(id?"Voucher":"Nowy voucher")+'</h2><form id="f" class="form">'+
-    '<label>Data sprzedaży<input id="v_date" type="date" value="'+esc(v.date)+'"></label>'+
-    '<label>Numer<input id="v_number" value="'+esc(v.number)+'"></label>'+
+    '<label class="half">Data sprzedaży<input id="v_date" type="date" value="'+esc(v.date)+'"></label>'+
+    '<label class="half">Numer<input id="v_number" value="'+esc(v.number)+'"></label>'+
     '<label class="full">Kupujący<input id="v_buyer" value="'+esc(v.buyer)+'"></label>'+
-    '<label>Kwota (zł)<input id="v_amount" type="number" step="0.01" inputmode="decimal" value="'+esc(v.amount)+'"></label>'+
-    '<label>Płatność<select id="v_paidBy"><option value="blik"'+(v.paidBy!=="cash"?" selected":"")+'>BLIK</option><option value="cash"'+(v.paidBy==="cash"?" selected":"")+'>gotówka</option></select></label>'+
+    '<label class="half">Kwota (zł)<input id="v_amount" type="number" step="0.01" inputmode="decimal" value="'+esc(v.amount)+'"></label>'+
+    '<label class="half">Płatność<select id="v_paidBy"><option value="blik"'+(v.paidBy!=="cash"?" selected":"")+'>BLIK</option><option value="cash"'+(v.paidBy==="cash"?" selected":"")+'>gotówka</option></select></label>'+
     '<label class="full">Wykorzystany (data i na co)<input id="v_usedOn" value="'+esc(v.usedOn)+'" placeholder="puste = aktywny"></label>'+
     (!id?'<label class="chk full"><input id="v_log" type="checkbox" checked> dodaj sprzedaż do przychodów</label>':"")+
     '<label class="full">Notatka<input id="v_note" value="'+esc(v.note)+'"></label>'+
@@ -860,16 +866,30 @@ function voucherForm(id){
   },"vouchers",id);
 }
 
-function waitForm(id){
-  var w=id?find("waitlist",id):{};if(!w)return;
-  openSheet('<h2 id="sheetTitle">'+(id?"Waitlista":"Nowa osoba na waitliście")+'</h2><form id="f" class="form">'+
-    '<label>Miasto<input id="w_city" required value="'+esc(w.city)+'" list="cityList"></label>'+
+function waitCities(){
+  var set={"Kraków":1,"Bruksela":1};S.waitlist.forEach(function(x){if(x.city)set[x.city]=1;});
+  return Object.keys(set).sort(cityCmp);
+}
+function cityCmp(a,b){var ia=CL_CITY_ORDER.indexOf(a),ib=CL_CITY_ORDER.indexOf(b);if(ia<0)ia=99;if(ib<0)ib=99;return ia-ib||a.localeCompare(b,"pl");}
+function waitForm(id,preset){
+  var w=id?find("waitlist",id):(preset||{});if(!w)return;
+  var cities=waitCities();if(w.city&&cities.indexOf(w.city)<0)cities.push(w.city);
+  var isNew=!id&&!!(preset&&preset.newCity);
+  var cur=isNew?"__new":(w.city||cities[0]);
+  openSheet('<h2 id="sheetTitle">'+(id?"Waitlista":(isNew?"Nowe miasto na waitliście":"Nowa osoba na waitliście"))+'</h2><form id="f" class="form">'+
+    '<label>Miasto<select id="w_city">'+cities.map(function(c){return '<option'+(c===cur?" selected":"")+'>'+esc(c)+"</option>";}).join("")+'<option value="__new"'+(cur==="__new"?" selected":"")+'>+ nowe miasto…</option></select></label>'+
+    '<label id="w_newWrap"'+(cur==="__new"?"":" hidden")+'>Nazwa miasta<input id="w_cityNew" placeholder="np. Berlin" autocomplete="off"'+(cur==="__new"?" required":"")+'></label>'+
     '<label>Instagram<input id="w_handle" value="'+esc(w.handle)+'" placeholder="@handle"></label>'+
-    '<datalist id="cityList">'+Array.from(new Set(S.waitlist.map(function(x){return x.city;}))).map(function(c){return '<option value="'+esc(c)+'">';}).join("")+'</datalist>'+
     '<label class="full">Notatka<input id="w_note" value="'+esc(w.note)+'" placeholder="np. chce mały wzór"></label>'+
     '<div class="full">'+foot(!!id)+'</div></form>');
+  var sel=document.getElementById("w_city"),wrap=document.getElementById("w_newWrap"),inp=document.getElementById("w_cityNew");
+  sel.addEventListener("change",function(){var n=sel.value==="__new";wrap.hidden=!n;inp.required=n;if(n)inp.focus();});
+  if(cur==="__new")inp.focus();
   wire(document.getElementById("f"),function(){
-    save("waitlist",id,{city:val("w_city"),handle:val("w_handle"),note:val("w_note")}).then(function(){closeSheet();toast("Zapisano");});
+    var city=sel.value==="__new"?inp.value.trim():sel.value;
+    if(!city){inp.focus();return;}
+    var same=waitCities().filter(function(c){return c.toLowerCase()===city.toLowerCase();})[0];if(same)city=same;
+    save("waitlist",id,{city:city,handle:val("w_handle"),note:val("w_note")}).then(function(){closeSheet();toast("Zapisano: "+city);});
   },"waitlist",id);
 }
 
@@ -981,8 +1001,8 @@ function taskForm(id){
   var t=id?find("tasks",id):{due:todayStr(),cat:"instagram"};if(!t)return;
   openSheet('<h2 id="sheetTitle">'+(id?"Zadanie":"Nowe zadanie")+'</h2><form id="f" class="form">'+
     '<label class="full">Co zrobić<input id="t_title" required value="'+esc(t.title)+'"></label>'+
-    '<label>Termin<input id="t_due" type="date" value="'+esc(t.due)+'"></label>'+
-    '<label>Kategoria<select id="t_cat">'+opts(TASK_CATS,t.cat)+'</select></label>'+
+    '<label class="half">Termin<input id="t_due" type="date" value="'+esc(t.due)+'"></label>'+
+    '<label class="half">Kategoria<select id="t_cat">'+opts(TASK_CATS,t.cat)+'</select></label>'+
     '<label class="chk full"><input id="t_done" type="checkbox"'+(t.done?" checked":"")+'> zrobione</label>'+
     '<label class="full">Notatka<input id="t_note" value="'+esc(t.note)+'"></label>'+
     '<div class="full">'+foot(!!id)+'</div></form>');
@@ -991,17 +1011,17 @@ function taskForm(id){
 function postForm(id){
   var p=id?find("posts",id):{date:todayStr(),format:"reel",status:"idea"};if(!p)return;
   openSheet('<h2 id="sheetTitle">'+(id?"Post":"Nowy post")+'</h2><form id="f" class="form">'+
-    '<label>Data publikacji<input id="o_date" type="date" value="'+esc(p.date)+'"></label>'+
-    '<label>Format<select id="o_format">'+opts(POST_FORMATS,p.format)+'</select></label>'+
+    '<label class="half">Data publikacji<input id="o_date" type="date" value="'+esc(p.date)+'"></label>'+
+    '<label class="half">Format<select id="o_format">'+opts(POST_FORMATS,p.format)+'</select></label>'+
     '<label class="full">Treść<input id="o_title" required value="'+esc(p.title)+'" placeholder="np. jak naprawdę wygląda sesja cz. 2"></label>'+
-    '<label>Temat<input id="o_theme" value="'+esc(p.theme)+'" placeholder="sesja / prace / rysowanie / ja"></label>'+
-    '<label>Status<select id="o_status">'+opts(POST_STATUS,p.status)+'</select></label>'+
+    '<label class="half">Temat<input id="o_theme" value="'+esc(p.theme)+'" placeholder="sesja / prace / rysowanie / ja"></label>'+
+    '<label class="half">Status<select id="o_status">'+opts(POST_STATUS,p.status)+'</select></label>'+
     '<label class="full">Napis na ekranie<input id="o_overlay" value="'+esc(p.overlay)+'"></label>'+
     '<label class="full">Zakończenie / CTA<input id="o_cta" value="'+esc(p.cta)+'" placeholder="dm to book"></label>'+
-    '<label>Zasięg (konta, po 7 dniach)<input id="o_views" type="number" inputmode="numeric" value="'+esc(p.views)+'"></label>'+
-    '<label>Udostępnienia<input id="o_sends" type="number" inputmode="numeric" value="'+esc(p.sends)+'"></label>'+
-    '<label>Zapisy<input id="o_saves" type="number" inputmode="numeric" value="'+esc(p.saves)+'"></label>'+
-    '<label>Zaangażowane konta<input id="o_engaged" type="number" inputmode="numeric" value="'+esc(p.engaged)+'"></label>'+
+    '<label class="half">Zasięg po 7 dniach<input id="o_views" type="number" inputmode="numeric" value="'+esc(p.views)+'"></label>'+
+    '<label class="half">Udostępnienia<input id="o_sends" type="number" inputmode="numeric" value="'+esc(p.sends)+'"></label>'+
+    '<label class="half">Zapisy<input id="o_saves" type="number" inputmode="numeric" value="'+esc(p.saves)+'"></label>'+
+    '<label class="half">Zaangażowane konta<input id="o_engaged" type="number" inputmode="numeric" value="'+esc(p.engaged)+'"></label>'+
     '<label class="full">Notatka<textarea id="o_note">'+esc(p.note)+'</textarea></label>'+
     '<div class="full">'+foot(!!id)+'</div></form>');
   wire(document.getElementById("f"),function(){save("posts",id,{date:val("o_date"),format:val("o_format"),title:val("o_title"),theme:val("o_theme"),status:val("o_status"),overlay:val("o_overlay"),cta:val("o_cta"),views:num("o_views"),sends:num("o_sends"),saves:num("o_saves"),engaged:num("o_engaged"),note:val("o_note")}).then(function(){closeSheet();toast("Zapisano post");});},"posts",id);
@@ -1009,8 +1029,8 @@ function postForm(id){
 function storyForm(id){
   var s=id?find("stories",id):{date:todayStr()};if(!s)return;
   openSheet('<h2 id="sheetTitle">Relacje</h2><form id="f" class="form">'+
-    '<label>Dzień<input id="r_date" type="date" value="'+esc(s.date)+'"></label>'+
-    '<label>Naklejka<input id="r_sticker" value="'+esc(s.sticker)+'" placeholder="ankieta / pytanie / suwak"></label>'+
+    '<label class="half">Dzień<input id="r_date" type="date" value="'+esc(s.date)+'"></label>'+
+    '<label class="half">Naklejka<input id="r_sticker" value="'+esc(s.sticker)+'" placeholder="ankieta / pytanie / suwak"></label>'+
     '<label class="full">Klatki (po kolei)<textarea id="r_frames">'+esc(s.frames)+'</textarea></label>'+
     '<label class="chk full"><input id="r_done" type="checkbox"'+(s.done?" checked":"")+'> wrzucone</label>'+
     '<div class="full">'+foot(!!id)+'</div></form>');
@@ -1019,14 +1039,14 @@ function storyForm(id){
 function igstatForm(id){
   var r=id?find("igstats",id):{date:todayStr(),period:"ostatnie 30 dni"};if(!r)return;
   openSheet('<h2 id="sheetTitle">Odczyt statystyk</h2><form id="f" class="form">'+
-    '<label>Data<input id="g_date" type="date" value="'+esc(r.date)+'"></label>'+
-    '<label>Okres<select id="g_period"><option'+(r.period==="ostatnie 30 dni"?" selected":"")+'>ostatnie 30 dni</option><option'+(r.period==="ostatnie 90 dni"?" selected":"")+'>ostatnie 90 dni</option></select></label>'+
-    '<label>Obserwujący<input id="g_followers" type="number" inputmode="numeric" value="'+esc(r.followers)+'"></label>'+
-    '<label>Wyświetlenia<input id="g_views" type="number" inputmode="numeric" value="'+esc(r.views)+'"></label>'+
-    '<label>Zasięg (widzowie)<input id="g_reached" type="number" inputmode="numeric" value="'+esc(r.reached)+'"></label>'+
-    '<label>Interakcje<input id="g_interactions" type="number" inputmode="numeric" value="'+esc(r.interactions)+'"></label>'+
-    '<label>Odwiedziny profilu<input id="g_visits" type="number" inputmode="numeric" value="'+esc(r.visits)+'"></label>'+
-    '<label>% nieobserwujących<input id="g_non" type="number" step="0.1" inputmode="decimal" value="'+esc(r.nonfollowers)+'"></label>'+
+    '<label class="half">Data<input id="g_date" type="date" value="'+esc(r.date)+'"></label>'+
+    '<label class="half">Okres<select id="g_period"><option'+(r.period==="ostatnie 30 dni"?" selected":"")+'>ostatnie 30 dni</option><option'+(r.period==="ostatnie 90 dni"?" selected":"")+'>ostatnie 90 dni</option></select></label>'+
+    '<label class="half">Obserwujący<input id="g_followers" type="number" inputmode="numeric" value="'+esc(r.followers)+'"></label>'+
+    '<label class="half">Wyświetlenia<input id="g_views" type="number" inputmode="numeric" value="'+esc(r.views)+'"></label>'+
+    '<label class="half">Zasięg (widzowie)<input id="g_reached" type="number" inputmode="numeric" value="'+esc(r.reached)+'"></label>'+
+    '<label class="half">Interakcje<input id="g_interactions" type="number" inputmode="numeric" value="'+esc(r.interactions)+'"></label>'+
+    '<label class="half">Odwiedziny profilu<input id="g_visits" type="number" inputmode="numeric" value="'+esc(r.visits)+'"></label>'+
+    '<label class="half">% nieobserwujących<input id="g_non" type="number" step="0.1" inputmode="decimal" value="'+esc(r.nonfollowers)+'"></label>'+
     '<label class="full">Co zadziałało<textarea id="g_note">'+esc(r.note)+'</textarea></label>'+
     '<div class="full">'+foot(!!id)+'</div></form>');
   wire(document.getElementById("f"),function(){save("igstats",id,{date:val("g_date"),period:val("g_period"),followers:num("g_followers"),views:num("g_views"),reached:num("g_reached"),interactions:num("g_interactions"),visits:num("g_visits"),nonfollowers:num("g_non"),note:val("g_note")}).then(function(){closeSheet();toast("Zapisano odczyt");});},"igstats",id);
@@ -1104,18 +1124,98 @@ function clientForm(id){
   var vis=id?clVisits(c):[];
   var vh=vis.length?'<div class="full"><div class="sub" style="margin-bottom:4px">Wizyty</div>'+vis.map(function(v){return '<div style="display:flex;gap:8px;justify-content:space-between;border-bottom:1px solid var(--line,#eee);padding:4px 0"><span>'+esc(dLabel(v.date))+" · "+esc(v.city||"")+(v.design?" · "+esc(v.design):"")+'</span><span>'+(v.amount?esc(clMoney(v.cur==="EUR"?0:v.amount,v.cur==="EUR"?v.amount:0)):"bez kwoty")+' <span class="sub">'+esc(v.src||"")+"</span></span></div>";}).join("")+"</div>":"";
   if(c.next)vh+='<div class="full sub">Następna: '+esc(dLabel(c.next.date))+" · "+esc(c.next.city||"")+(c.next.design?" · "+esc(c.next.design):"")+"</div>";
-  openSheet('<h2 id="sheetTitle">'+(id?esc(c.name||c.handle||"Osoba"):"Nowa osoba")+'</h2><form id="f" class="form">'+
-    '<label>Nazwa / imię<input id="c_name" value="'+esc(c.name)+'"></label>'+
-    '<label>Instagram<input id="c_handle" value="'+esc(c.handle)+'" placeholder="handle bez @"></label>'+
-    '<label>Status<select id="c_status">'+opts(CL_STATUS,c.status)+'</select></label>'+
-    '<label>Miasto (główne)<input id="c_city" value="'+esc(c.city)+'" list="clCity"></label><datalist id="clCity"><option value="Kraków"><option value="Bruksela"><option value="Warszawa"><option value="Wrocław"><option value="Poznań"><option value="Berlin"></datalist>'+
-    '<label>Pierwszy kontakt<input id="c_first" type="date" value="'+esc(c.first)+'"></label>'+
-    '<label>Ostatni kontakt<input id="c_last" type="date" value="'+esc(c.last)+'"></label>'+
+  openSheet('<h2 id="sheetTitle">'+(id?esc(c.name||c.handle||"Klientka"):"Nowa klientka")+'</h2><form id="f" class="form">'+
+    '<label class="half">Nazwa / imię<input id="c_name" value="'+esc(c.name)+'"></label>'+
+    '<label class="half">Instagram<input id="c_handle" value="'+esc(c.handle)+'" placeholder="handle bez @"></label>'+
+    '<label class="half">Status<select id="c_status">'+opts(CL_STATUS,c.status)+'</select></label>'+
+    '<label class="half">Miasto (główne)<input id="c_city" value="'+esc(c.city)+'" list="clCity"></label><datalist id="clCity"><option value="Kraków"><option value="Bruksela"><option value="Warszawa"><option value="Wrocław"><option value="Poznań"><option value="Berlin"></datalist>'+
+    '<label class="half">Pierwszy kontakt<input id="c_first" type="date" value="'+esc(c.first)+'"></label>'+
+    '<label class="half">Ostatni kontakt<input id="c_last" type="date" value="'+esc(c.last)+'"></label>'+
     '<label class="full">Notatka<input id="c_note" value="'+esc(c.note)+'" placeholder="np. chce gwiazdki, wraca po poprawkę"></label>'+vh+
+    (id?mergeBox(c):"")+
     '<div class="full">'+foot(!!id)+'</div></form>');
   wire(document.getElementById("f"),function(){
     save("clients",id,{name:val("c_name"),handle:val("c_handle").replace(/^@/,""),status:val("c_status"),city:val("c_city"),first:val("c_first"),last:val("c_last"),note:val("c_note")}).then(function(){closeSheet();toast("Zapisano");});
   },"clients",id);
+  if(id)wireMerge(c);
+}
+/* two entries for one person (e.g. a DM thread and a name from the notes) */
+function clOptLabel(x){
+  var t=x.name||x.handle||"bez imienia";
+  if(x.handle&&(x.name||"").toLowerCase()!==x.handle.toLowerCase())t+=" · "+x.handle;
+  var n=(x.visits||[]).length;if(n)t+=" · "+n+(n===1?" wizyta":n<5?" wizyty":" wizyt");
+  if(x.first)t+=" · od "+x.first.slice(0,7);
+  return t;
+}
+function mergeBox(c){
+  var others=S.clients.filter(function(x){return x.id!==c.id;}).sort(function(a,b){return (a.name||a.handle||"").localeCompare(b.name||b.handle||"","pl");});
+  return '<details class="full merge"><summary>Ta sama osoba jest na liście drugi raz?</summary><div class="mergebox">'+
+    '<label>Drugi wpis tej osoby<select id="c_merge"><option value="">wybierz…</option>'+others.map(function(x){return '<option value="'+esc(x.id)+'">'+esc(clOptLabel(x))+"</option>";}).join("")+"</select></label>"+
+    '<p class="sub">Wizyty, notatka i sesje z drugiego wpisu przejdą tutaj, a drugi wpis zostanie usunięty.</p>'+
+    '<div><button class="btn ghost" type="button" id="c_mergeBtn" disabled>Połącz wpisy</button></div></div></details>';
+}
+function wireMerge(c){
+  var sel=document.getElementById("c_merge"),btn=document.getElementById("c_mergeBtn");if(!sel||!btn)return;
+  sel.addEventListener("change",function(){btn.disabled=!sel.value;delete btn.dataset.sure;btn.textContent="Połącz wpisy";});
+  btn.addEventListener("click",function(){
+    if(!sel.value)return;
+    var other=find("clients",sel.value);if(!other)return;
+    if(!btn.dataset.sure){btn.dataset.sure="1";btn.textContent="Na pewno połączyć z: "+(other.name||other.handle||"bez imienia")+"?";return;}
+    btn.disabled=true;
+    mergeClients(c.id,other.id).then(function(r){
+      closeSheet();
+      toast("Połączono"+(r.moved?" · przepisane sesje i wpłaty: "+r.moved:"")+(r.conflicts.length?" · różne kwoty "+r.conflicts.join("; "):""));
+    },function(){btn.disabled=false;});
+  });
+}
+function clientLabelOf(c){
+  var h=(c.handle||"").toLowerCase();
+  if(h.length>2){var hit=S.sessions.filter(function(s){return (s.client||"").toLowerCase().indexOf(h)>=0;}).sort(function(a,b){return (b.date||"").localeCompare(a.date||"");})[0];if(hit)return hit.client;}
+  return c.handle?"@"+c.handle+(c.name&&c.name.toLowerCase()!==c.handle.toLowerCase()?" ("+c.name+")":""):(c.name||"");
+}
+function mergeClients(keepId,dropId){
+  var k=find("clients",keepId),d=find("clients",dropId);if(!k||!d||!db)return Promise.reject();
+  var vis=(k.visits||[]).map(function(v){return Object.assign({},v);}),conflicts=[];
+  (d.visits||[]).forEach(function(v){
+    var same=vis.filter(function(x){return x.date&&x.date===v.date;})[0];
+    if(!same){vis.push(Object.assign({},v));return;}
+    if(same.amount!=null&&v.amount!=null&&+same.amount!==+v.amount){
+      var pick=/notatk|aplikac/i.test(v.src||"")&&!/notatk|aplikac/i.test(same.src||"")?v:same;
+      conflicts.push(v.date.slice(8,10)+"."+v.date.slice(5,7)+": "+same.amount+" i "+v.amount+", zostaje "+pick.amount);
+      same.amount=pick.amount;if(pick.cur)same.cur=pick.cur;
+    }
+    Object.keys(v).forEach(function(key){if(same[key]==null||same[key]==="")same[key]=v[key];});
+    if(v.src&&same.src&&same.src.indexOf(v.src)<0)same.src=same.src+" + "+v.src;
+  });
+  vis.sort(function(a,b){return (a.date||"").localeCompare(b.date||"");});
+  var rank={booked:5,client:4,voucher:3,inquiry:2,other:1,declined:0};
+  function mn(a,b){return !a?b:!b?a:(a<b?a:b);}
+  function mx(a,b){return !a?b:!b?a:(a>b?a:b);}
+  var z=0,e=0;vis.forEach(function(v){if(v.amount==null)return;if(v.cur==="EUR")e+=+v.amount;else z+=+v.amount;});
+  var cities=(k.cities||[]).slice();(d.cities||[]).forEach(function(x){if(cities.indexOf(x)<0)cities.push(x);});
+  var dn=d.name||d.handle||"bez imienia";
+  var data={visits:vis,visitsN:vis.length,spentPLN:z,spentEUR:e,lastVisit:vis.length?vis[vis.length-1].date:(k.lastVisit||d.lastVisit||null),
+    first:mn(k.first,d.first),last:mx(k.last,d.last),status:(rank[d.status]||0)>(rank[k.status]||0)?d.status:k.status,
+    cities:cities,next:k.next||d.next||null,handle:k.handle||d.handle||"",
+    note:[k.note,d.note&&d.note!==k.note?d.note:"","połączono z: "+dn].filter(Boolean).join(" · ")};
+  if(k.msgs||d.msgs)data.msgs=(+k.msgs||0)+(+d.msgs||0);
+  var label=clientLabelOf(k);
+  var names=[d.name,d.handle,d.handle?"@"+d.handle:""].filter(Boolean).map(function(x){return x.trim().toLowerCase();});
+  var dDates=(d.visits||[]).map(function(v){return v.date;});
+  var shared=S.clients.some(function(x){return x.id!==k.id&&x.id!==d.id&&names.indexOf((x.name||"").trim().toLowerCase())>=0;});
+  function mine(str,date){
+    var x=(str||"").trim().toLowerCase();if(!x||!label)return false;
+    var hit=names.indexOf(x)>=0||(d.handle&&d.handle.length>2&&x.indexOf("@"+d.handle.toLowerCase())===0);
+    return hit&&(!shared||dDates.indexOf(date)>=0);
+  }
+  // writes that fail must stop the merge before the second entry is deleted
+  function put(col,id,patch){var full=Object.assign({},find(col,id)||{},patch);delete full.id;return db.collection(col).doc(id).set(clean(full));}
+  var jobs=[];
+  S.sessions.forEach(function(s){if(mine(s.client,s.date))jobs.push(put("sessions",s.id,{client:label}));});
+  S.payments.forEach(function(p){if(mine(p.client,p.date))jobs.push(put("payments",p.id,{client:label}));});
+  return Promise.all(jobs).then(function(){return put("clients",k.id,data);})
+    .then(function(){return db.collection("clients").doc(d.id).delete();})
+    .then(function(){return {conflicts:conflicts,moved:jobs.length};},function(err){writeErr(err);throw err;});
 }
 /* ---------- dla klientek ---------- */
 var SNIP_GROUPS=[["booking","Zapisy"],["money","Zadatek i ceny"],["visit","Przed sesją"],["after","Po sesji"],["brussels","Bruksela 2–3.12"],["vouchers","Vouchery"],["other","Inne"]];
@@ -1273,6 +1373,8 @@ var FORMS={client:clientForm,task:taskForm,post:postForm,story:storyForm,igstat:
 document.addEventListener("click",function(e){
   var fin=e.target.closest("[data-finish]");if(fin){e.stopPropagation();finishSession(fin.dataset.finish);return;}
   var add=e.target.closest("[data-add]");if(add){if(!guard())return;FORMS[add.dataset.add](null);return;}
+  var wa=e.target.closest("[data-wadd]");if(wa){if(!guard())return;waitForm(null,{city:wa.dataset.wadd});return;}
+  var wn=e.target.closest("[data-wnew]");if(wn){if(!guard())return;waitForm(null,{newCity:true});return;}
   var op=e.target.closest("[data-open]");if(op){FORMS[op.dataset.open](op.dataset.id);return;}
   var cp=e.target.closest("[data-copy]");if(cp){var c=cp.dataset.copy;var txt=S.waitlist.filter(function(w){return w.city===c&&w.handle;}).map(function(w){return w.handle;}).join(", ");
     navigator.clipboard.writeText(txt).then(function(){toast("Skopiowano: "+txt);},function(){toast(txt);});}
@@ -1284,6 +1386,7 @@ document.getElementById("fab").addEventListener("click",function(){
   else if(FORMS[a])FORMS[a](null);
 });
 document.getElementById("sessFilter").addEventListener("change",renderSessions);
+document.getElementById("sessSearch").addEventListener("input",renderSessions);
 document.getElementById("clFilter").addEventListener("change",renderClients);
 document.getElementById("clSearch").addEventListener("input",renderClients);
 document.getElementById("payQuarter").addEventListener("change",renderPayments);
