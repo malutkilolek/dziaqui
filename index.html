@@ -409,9 +409,9 @@ th{white-space:nowrap}
     </div>
     <div class="sub-view on" id="sv-posts">
       <div class="toolbar">
-        <select id="postFilter" aria-label="Filtr postów"><option value="upcoming">Nadchodzące</option><option value="past">Opublikowane i minione</option><option value="all">Wszystkie</option></select></div>
+        <select id="postFilter" aria-label="Filtr postów"><option value="upcoming">Nadchodzące</option><option value="ideas">Bank pomysłów (bez daty)</option><option value="past">Opublikowane i minione</option><option value="all">Wszystkie</option></select></div>
       <div class="list" id="postList"></div>
-      <p class="note">Status: pomysł → nagrane → zmontowane → opublikowane. Po 2–3 dniach od publikacji wpisz wyniki (wyświetlenia, udostępnienia, zapisy).</p>
+      <p class="note">Pomysł bez daty trafia do banku pomysłów (na dole listy „Nadchodzące”). Status: pomysł → nagrane → zmontowane → opublikowane. Po 2–3 dniach od publikacji wpisz wyniki (wyświetlenia, udostępnienia, zapisy).</p>
     </div>
     <div class="sub-view" id="sv-stories">
       
@@ -1058,15 +1058,24 @@ document.addEventListener("click",function(e){
 document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g){e.preventDefault();show(g.dataset.go);window.scrollTo(0,0);}});
 function postRow(p){
   var res=(p.views||p.sends||p.saves)?" · "+(p.views||0)+" wyśw. · "+(p.sends||0)+" udost. · "+(p.saves||0)+" zapisów":"";
-  return '<button class="row" data-open="post" data-id="'+esc(p.id)+'"><span class="t">'+esc(p.title||"bez tytułu")+'</span><span><span class="pill '+(POST_CLS[p.status]||"mute")+'">'+esc(POST_STATUS[p.status]||"pomysł")+'</span></span><span class="m">'+esc(dLabel(p.date))+" · "+esc(POST_FORMATS[p.format]||"")+(p.theme?" · "+esc(p.theme):"")+(p.overlay?" · „"+esc(p.overlay)+"”":"")+esc(res)+"</span><span></span></button>";
+  return '<button class="row" data-open="post" data-id="'+esc(p.id)+'"><span class="t">'+esc(p.title||"bez tytułu")+'</span><span><span class="pill '+(POST_CLS[p.status]||"mute")+'">'+esc(POST_STATUS[p.status]||"pomysł")+'</span></span><span class="m">'+esc(dLabel(p.date))+" · "+esc(POST_FORMATS[p.format]||"")+(p.theme?" · "+esc(p.theme):"")+(p.overlay?" · „"+esc(p.overlay)+"”":"")+(p.caption?" · opis gotowy":"")+esc(res)+"</span><span></span></button>";
 }
 function renderSocial(){
   var t=todayStr();
   var pf=document.getElementById("postFilter").value;
   var pl=S.posts.slice().sort(function(a,b){return (a.date||"").localeCompare(b.date||"");});
-  if(pf==="upcoming")pl=pl.filter(function(p){return p.status!=="posted";});
-  if(pf==="past")pl=pl.filter(function(p){return p.status==="posted"||(p.date||"")<t;}).reverse();
-  document.getElementById("postList").innerHTML=pl.length?pl.map(postRow).join(""):'<div class="empty">Brak postów w tym widoku.</div>';
+  var html="";
+  if(pf==="upcoming"){
+    var open=pl.filter(function(p){return p.status!=="posted";});
+    var dated=open.filter(function(p){return p.date;}),bank=open.filter(function(p){return !p.date;});
+    html=(dated.length?dated.map(postRow).join(""):'<div class="empty">Brak zaplanowanych postów.</div>')+
+      (bank.length?'<h3 style="margin:16px 0 6px">Bank pomysłów – bez daty ('+bank.length+')</h3>'+bank.map(postRow).join(""):"");
+  }else{
+    if(pf==="ideas")pl=pl.filter(function(p){return p.status!=="posted"&&!p.date;});
+    if(pf==="past")pl=pl.filter(function(p){return p.status==="posted"||(p.date&&p.date<t);}).reverse();
+    html=pl.length?pl.map(postRow).join(""):'<div class="empty">Brak postów w tym widoku.</div>';
+  }
+  document.getElementById("postList").innerHTML=html;
   var sl=S.stories.slice().sort(function(a,b){return (a.date||"").localeCompare(b.date||"");}).filter(function(s){return (s.date||"")>=addDays(t,-1);});
   document.getElementById("storyList").innerHTML=sl.length?sl.map(function(s){return '<button class="row" data-open="story" data-id="'+esc(s.id)+'"><span class="t">'+esc(dLabel(s.date))+'</span><span>'+(s.date===t?'<span class="pill warn">dziś</span>':(s.done?'<span class="pill ok">wrzucone</span>':""))+'</span><span class="m">'+esc(s.frames||"")+(s.sticker?" · naklejka: "+esc(s.sticker):"")+"</span><span></span></button>";}).join(""):'<div class="empty">Brak zaplanowanych relacji.</div>';
   var il=S.igstats.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"");});
@@ -1087,22 +1096,26 @@ function taskForm(id){
   wire(document.getElementById("f"),function(){save("tasks",id,{title:val("t_title"),due:val("t_due"),cat:val("t_cat"),done:val("t_done"),doneOn:val("t_done")?((t.done&&t.doneOn)||todayStr()):null,note:val("t_note")}).then(function(){closeSheet();toast("Zapisano zadanie");});},"tasks",id);
 }
 function postForm(id){
-  var p=id?find("posts",id):{date:todayStr(),format:"reel",status:"idea"};if(!p)return;
+  var p=id?find("posts",id):{date:"",format:"reel",status:"idea"};if(!p)return;
   openSheet('<h2 id="sheetTitle">'+(id?"Post":"Nowy post")+'</h2><form id="f" class="form">'+
-    '<label class="half">Data publikacji<input id="o_date" type="date" value="'+esc(p.date)+'"></label>'+
+    '<label class="half">Data publikacji<input id="o_date" type="date" value="'+esc(p.date)+'"><span class="sub">puste = bank pomysłów</span></label>'+
     '<label class="half">Format<select id="o_format">'+opts(POST_FORMATS,p.format)+'</select></label>'+
     '<label class="full">Treść<input id="o_title" required value="'+esc(p.title)+'" placeholder="np. jak naprawdę wygląda sesja cz. 2"></label>'+
     '<label class="half">Temat<input id="o_theme" value="'+esc(p.theme)+'" placeholder="sesja / prace / rysowanie / ja"></label>'+
     '<label class="half">Status<select id="o_status">'+opts(POST_STATUS,p.status)+'</select></label>'+
     '<label class="full">Napis na ekranie<input id="o_overlay" value="'+esc(p.overlay)+'"></label>'+
     '<label class="full">Zakończenie / CTA<input id="o_cta" value="'+esc(p.cta)+'" placeholder="dm to book"></label>'+
+    '<label class="full">Opis pod postem<textarea id="o_caption" rows="5">'+esc(p.caption)+'</textarea></label>'+
+    '<label class="full">Hashtagi<input id="o_tags" value="'+esc(p.tags)+'" placeholder="#tatuazkrakow #dziarqui"></label>'+
+    '<div class="full"><button type="button" class="btn small ghost" id="o_copy">Kopiuj opis + hashtagi</button></div>'+
     '<label class="half">Zasięg po 7 dniach<input id="o_views" type="number" inputmode="numeric" value="'+esc(p.views)+'"></label>'+
     '<label class="half">Udostępnienia<input id="o_sends" type="number" inputmode="numeric" value="'+esc(p.sends)+'"></label>'+
     '<label class="half">Zapisy<input id="o_saves" type="number" inputmode="numeric" value="'+esc(p.saves)+'"></label>'+
     '<label class="half">Zaangażowane konta<input id="o_engaged" type="number" inputmode="numeric" value="'+esc(p.engaged)+'"></label>'+
     '<label class="full">Notatka<textarea id="o_note">'+esc(p.note)+'</textarea></label>'+
     '<div class="full">'+foot(!!id)+'</div></form>');
-  wire(document.getElementById("f"),function(){save("posts",id,{date:val("o_date"),format:val("o_format"),title:val("o_title"),theme:val("o_theme"),status:val("o_status"),overlay:val("o_overlay"),cta:val("o_cta"),views:num("o_views"),sends:num("o_sends"),saves:num("o_saves"),engaged:num("o_engaged"),note:val("o_note")}).then(function(){closeSheet();toast("Zapisano post");});},"posts",id);
+  wire(document.getElementById("f"),function(){save("posts",id,{date:val("o_date"),format:val("o_format"),title:val("o_title"),theme:val("o_theme"),status:val("o_status"),overlay:val("o_overlay"),cta:val("o_cta"),caption:val("o_caption"),tags:val("o_tags"),views:num("o_views"),sends:num("o_sends"),saves:num("o_saves"),engaged:num("o_engaged"),note:val("o_note")}).then(function(){closeSheet();toast("Zapisano post");});},"posts",id);
+  document.getElementById("o_copy").onclick=function(){var c=val("o_caption"),g=val("o_tags");if(!c&&!g){toast("Brak opisu");return;}copyText(c+(c&&g?"\n\n":"")+g);};
 }
 function storyForm(id){
   var s=id?find("stories",id):{date:todayStr()};if(!s)return;
