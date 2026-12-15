@@ -353,9 +353,9 @@ th{white-space:nowrap}
   </section>
 
   <section class="view" id="v-krk">
-    <p class="sub" style="margin:0 0 12px">Kraków · wolne terminy w styczniu · zadatek 50 zł rezerwuje termin</p>
+    <p class="sub" style="margin:0 0 12px">Kraków · terminarz z zapisami · zadatek 50 zł rezerwuje termin</p>
     <div class="grid" id="krkSum"></div>
-    <div style="margin:12px 0 0"><button class="btn ghost" type="button" id="krkCopy">Kopiuj wolne terminy (do DM)</button></div>
+    <div style="margin:12px 0 0"><button class="btn ghost" type="button" id="krkCopy">Kopiuj wolne terminy (do DM)</button> <button class="btn ghost" type="button" id="krkEdit">Edytuj terminy</button></div>
     <div id="krkDays"></div>
   </section>
 
@@ -635,11 +635,33 @@ function renderBrussels(){
 document.addEventListener("click",function(e){var b=e.target.closest("[data-bxl-add]");if(!b)return;sessionForm(null,{date:b.dataset.bxlAdd,time:b.dataset.time||"",place:"Bruksela",status:"planned",deposit:50});});
 
 /* ---------- styczeń w krakowie ---------- */
-var KRK={from:"2027-01-01",to:"2027-01-31",slots:[
-  {d:"2027-01-03",t:"16:00"},{d:"2027-01-06",t:""},{d:"2027-01-09",t:"17:00"},
-  {d:"2027-01-13",t:"11:00"},{d:"2027-01-13",t:"16:00"},
-  {d:"2027-01-20",t:"11:00"},{d:"2027-01-20",t:"16:00"},{d:"2027-01-29",t:"13:00"}]};
-function isKrk(s){var d=s.date||"";return d>=KRK.from&&d<=KRK.to&&!/bruk|brux|bxl/i.test(s.place||"")&&s.status!=="moved"&&s.status!=="ignored"&&s.status!=="cancelled";}
+/* terminy są w bazie (settings/krk), nie w kodzie */
+var KRK={from:"",to:"",slots:[]};
+function krkLoad(d){
+  var sl=(d&&Array.isArray(d.slots)?d.slots:[]).filter(function(x){return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.d||"");}).map(function(x){return {d:x.d,t:/^\d{1,2}:\d{2}$/.test(x.t||"")?x.t.padStart(5,"0"):""};}).sort(function(a,b){return (a.d+a.t).localeCompare(b.d+b.t);});
+  KRK.slots=sl;KRK.from=sl.length?sl[0].d.slice(0,8)+"01":"";KRK.to=sl.length?addDays(addMonths(sl[sl.length-1].d.slice(0,8)+"01",1),-1):"";
+}
+function krkParse(txt){
+  var out=[],bad=[];
+  String(txt||"").split(/\n/).forEach(function(l){l=l.trim();if(!l)return;
+    var m=l.match(/^(\d{1,2})[.\-\/](\d{1,2})(?:[.\-\/](\d{2,4}))?\s*(.*)$/);
+    if(!m||+m[2]<1||+m[2]>12||+m[1]<1||+m[1]>31){bad.push(l);return;}
+    var y=m[3]?(m[3].length===2?"20"+m[3]:m[3]):String(new Date().getFullYear()+(+m[2]<new Date().getMonth()+1?1:0)),d=y+"-"+pad(+m[2])+"-"+pad(+m[1]);
+    var ts=(m[4]||"").match(/\d{1,2}:\d{2}/g);
+    if(ts)ts.forEach(function(t){out.push({d:d,t:t.padStart(5,"0")});});else out.push({d:d,t:""});
+  });
+  return {slots:out,bad:bad};
+}
+function krkToText(){var o=[];KRK.slots.forEach(function(x){var k=+x.d.slice(8)+"."+x.d.slice(5,7)+"."+x.d.slice(0,4),last=o[o.length-1];if(last&&last.k===k&&x.t)last.t.push(x.t);else o.push({k:k,t:x.t?[x.t]:[]});});return o.map(function(x){return x.k+(x.t.length?" "+x.t.join(" "):"");}).join("\n");}
+function krkEdit(){
+  openSheet('<h2 id="sheetTitle">Terminy</h2><form id="f" class="form"><label class="full">Jeden dzień na linię: data, potem godziny (bez godziny = dowolna). Np. „13.01.2027 11:00 16:00”<textarea id="kr_txt" rows="10">'+esc(krkToText())+'</textarea></label><div class="full">'+foot(false)+'</div></form>');
+  document.getElementById("fCancel").onclick=closeSheet;
+  document.getElementById("f").onsubmit=function(e){e.preventDefault();if(!guard())return;var r=krkParse(document.getElementById("kr_txt").value);
+    if(r.bad.length){toast("Nie rozumiem: "+r.bad[0]);return;}
+    db.doc("settings/krk").set(clean({slots:r.slots})).then(function(){closeSheet();toast("Zapisano terminy");},writeErr);};
+}
+document.addEventListener("click",function(e){if(e.target.closest("#krkEdit"))krkEdit();});
+function isKrk(s){var d=s.date||"";return !!KRK.from&&d>=KRK.from&&d<=KRK.to&&!/bruk|brux|bxl/i.test(s.place||"")&&s.status!=="moved"&&s.status!=="ignored"&&s.status!=="cancelled";}
 function krkMatch(){
   var all=S.sessions.filter(isKrk).sort(sortSess),used={},map=KRK.slots.map(function(){return null;});
   KRK.slots.forEach(function(sl,i){if(!sl.t)return;var s=all.find(function(x){return !used[x.id]&&x.date===sl.d&&(x.time||"").slice(0,5)===sl.t;});if(s){used[s.id]=1;map[i]=s;}});
@@ -655,6 +677,7 @@ function krkRow(s,sl){
 function krkFree(sl){return '<button class="empty" style="cursor:pointer;width:100%;font:inherit;background:transparent;color:var(--muted)" data-krk-add="'+sl.d+'" data-time="'+sl.t+'">wolne · '+krkSlotLabel(sl)+' · + zapisz</button>';}
 function renderKrk(){
   var el=document.getElementById("krkDays");if(!el)return;
+  if(!KRK.slots.length){document.getElementById("krkSum").innerHTML="";el.innerHTML='<div class="empty">Brak terminów. „Edytuj terminy” – wpisz daty i godziny.</div>';return;}
   var m=krkMatch(),booked=m.map.filter(Boolean),conf=booked.filter(function(s){return !s.tentative;});
   var paid=conf.filter(function(s){return s.depositPaid;}).length,sum=sums(m.all.filter(function(s){return !s.tentative;}).map(function(s){return {amount:+s.price||0,currency:curOf(s)};}));
   document.getElementById("krkSum").innerHTML=bxlTile("zapisane",booked.length+" / "+KRK.slots.length)+bxlTile("wolne",(KRK.slots.length-booked.length)+"")+bxlTile("zadatki",paid+" / "+conf.length)+bxlTile("suma",sumTxt(sum));
@@ -714,7 +737,7 @@ function renderStart(){
     var bx=S.sessions.filter(isBxl),conf=bx.filter(function(s){return !s.tentative;}),tent=bx.length-conf.length,noDep=conf.filter(function(s){return +s.deposit>0&&!s.depositPaid;}).length,n=conf.length;
     var word=n===1?"termin":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"terminy":"terminów";
     tc.innerHTML='<button class="trip" data-go="brussels"><span><span class="t">Bruksela '+(+bFirst.slice(8))+"–"+(+bLast.slice(8))+"."+bLast.slice(5,7)+'</span><span class="m">'+n+" "+word+(noDep?", "+noDep+" bez zadatku":"")+(tent?", "+tent+" do ustalenia":"")+'</span></span>'+IC.chev+'</button>';
-  }else if(t>=addDays(KRK.from,-30)&&t<=KRK.to){
+  }else if(KRK.slots.length&&t>=addDays(KRK.from,-30)&&t<=KRK.to){
     var km=krkMatch(),kb=km.map.filter(Boolean).length,kfree=KRK.slots.length-kb;
     tc.innerHTML='<button class="trip" data-go="krk"><span><span class="t">Styczeń w Krakowie</span><span class="m">'+kb+" z "+KRK.slots.length+" zapisane · "+kfree+" wolne"+'</span></span>'+IC.chev+'</button>';
   }else tc.innerHTML="";
@@ -1437,7 +1460,7 @@ document.addEventListener("click",function(e){
 document.getElementById("fab").addEventListener("click",function(){
   if(!guard())return;var a=this.dataset.act||"choose";
   if(a==="choose")chooser();
-  else if(a==="krk")sessionForm(null,{date:KRK.slots[0].d,place:"Kraków",currency:"PLN",status:"planned",deposit:50});
+  else if(a==="krk")sessionForm(null,{date:KRK.slots.length?KRK.slots[0].d:todayStr(),place:"Kraków",currency:"PLN",status:"planned",deposit:50});
   else if(a==="bxl")sessionForm(null,{date:BXL.days[0],place:"Bruksela",currency:"EUR",status:"planned",deposit:50});
   else if(FORMS[a])FORMS[a](null);
 });
@@ -1506,6 +1529,7 @@ function start(){
   });
   db.doc("settings/main").onSnapshot(function(d){S.settings=d.exists?d.data():null;render();},function(){});
   db.doc("settings/snip").onSnapshot(function(d){S.snip=d.exists?d.data():null;renderInfo();},function(){});
+  db.doc("settings/krk").onSnapshot(function(d){krkLoad(d.exists?d.data():null);render();},function(){});
   db.doc("settings/igbase").onSnapshot(function(d){S.igbase=d.exists?d.data():null;render();},function(){});
 }
 /* ---------- Supabase: połączenie, logowanie, magazyn danych ---------- */
